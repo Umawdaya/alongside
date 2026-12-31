@@ -482,7 +482,7 @@ const TW_BOUNDS = L.latLngBounds([21.80, 119.40], [25.40, 122.05]);
 //   Carto light_nolabels = #d4dadc；Carto voyager = #d5e8eb。
 //   國土測繪中心 EMAP（第三順位備援）未取樣，先沿用 light 的色值 —— 若真的切到該來源，
 //   遮罩顏色可能會跟海面有落差，這點尚未驗證。
-const SEA_COLOR = { light:'#d4dadc', voyager:'#d5e8eb' };
+const SEA_COLOR = { light:'#d4dadc', voyager:'#d5e8eb', emap:'#a6ccf1' };
 let seaMask, seaPatch;
 // 手機初始畫面：用中心點＋縮放等級，讓台灣本島填滿窄長螢幕，不帶入中國沿海
 const TW_MOBILE_CENTER = [23.85, 121.35];  // 中心偏東北，讓臺北、宜蘭、花東完整入鏡
@@ -545,12 +545,15 @@ if(isMobile()){ map.setView(TW_MOBILE_CENTER, TW_MOBILE_ZOOM); } else { map.fitB
 // map.getBounds() 與 layer.addTo(map) 在還沒設定視野時，Leaflet 會丟
 // 「Set map center and zoom first.」，整段 script 會中斷，地圖就整片空白。
 buildSeaMask();
+// CARTO 免費底圖自 2026 年底改需 API 金鑰，未帶金鑰仍回傳正常圖片（印有 API KEY REQUIRED），不會觸發 tileerror 換圖，
+// 所以改以國土測繪中心為主要底圖，CARTO 只留作國土測繪中心連不上時的備援。
 const TILES = [
+  { url:'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',
+    opt:{ attribution:'&copy; <a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a> 臺灣通用電子地圖', maxZoom:18 }, sea:SEA_COLOR.emap },
   { url:'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
     opt:{ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains:'abcd', maxZoom:19 }, sea:SEA_COLOR.light },
   { url:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
     opt:{ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains:'abcd', maxZoom:18 }, sea:SEA_COLOR.voyager },
-  { url:'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',
     opt:{ attribution:'&copy; <a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a> 臺灣通用電子地圖', maxZoom:18 }, sea:SEA_COLOR.light },   // 註：EMAP 海水色未取樣驗證，暫用 light 色值
 ];
 let tileIdx = 0, tileErr = 0, base, tilesEverLoaded = false;
