@@ -167,6 +167,15 @@ body{background:#f0f4f8;min-height:100vh;}
   .map-nums{gap:14px;}
 }
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "8de4336a-e605-40e9-a0f7-ecdd0372e451",
+    });
+  });
+</script>
 </head>
 <body>
 <div class="wrap">
