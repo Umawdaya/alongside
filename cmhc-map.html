@@ -417,7 +417,7 @@ footer a{color:var(--ink)}
 </div>
 
 <!-- 版本戳記：用來確認線上跑的是哪一版，滑到頁面最底即可看到 -->
-<div class="buildstamp" id="buildStamp">版本 v.3.2608121621.1</div>
+<div class="buildstamp" id="buildStamp">版本 v.3.2612311541.1</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -843,6 +843,9 @@ function dropPins(arr){
     3:  'left',     // 新莊區 → 往左
     74: 'left',     // 板橋區 → 往左
     75: 'right',    // 三重區 → 往右
+    // 桃園市：中壢與八德相鄰，中壢往下、八德往右
+    76: 'bottom',   // 中壢區 → 往下
+    13: 'right',    // 八德區 → 往右
     // 高雄市：苓雅、鳳山、鹽埕集中在西南，分散避免混淆
     30: 'right',    // 苓雅區 → 往右
     31: 'left',     // 鳳山區 → 往左
@@ -1333,7 +1336,7 @@ tabMap.addEventListener('click', ()=>{ document.body.classList.remove('list-only
 tabList.addEventListener('click', ()=>setMobileView('list'));
 
 // 版本戳記：開發者主控台可看到，用來確認線上跑的是哪一版
-console.log('[做伙行 心衛地圖] 版本 v.3.2608121621.1');
+console.log('[做伙行 心衛地圖] 版本 v.3.2612311541.1');
 
 /* ───────── 手機版 Bottom Sheet ───────── */
 const bottomSheet = document.getElementById('bottomSheet');
